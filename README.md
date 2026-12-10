@@ -24,6 +24,7 @@ You are asked to implement the *ProximityCollisionAlarm* system and its `main.py
 - The *ProximityCollisionAlarm* requirements are divided into **5 FUNCTIONAL BLOCKS**, which serve as a to-do list. Address them **one at a time, following the order in which they are provided.**
 - Each time you complete a **Functional Block**, **COMMIT** your changes.
 - Whenever a Functional Block requires you to handle an error situation, raise a `ProximityCollisionAlarmError` exception. Do **NOT** add error checks that are not required.
+- You **CAN** test the hardware components and wiring after completing each **Functional Block**, at the end of the task, or both.
 
 ## Project Structure
 
