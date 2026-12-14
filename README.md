@@ -73,6 +73,7 @@ proximity_collision_alarm/
 - **Cleanup:** Implement the method `ProximityCollisionAlarm.cleanup` by releasing all configured pins with the function `GPIO.cleanup`.
 
 > **Reminder:** Once you complete Functional Block #1, **COMMIT** your changes before moving on to Functional Block #2.
+
 ---
 
 ### Functional Block #2 – Control the Alarm Buzzer
