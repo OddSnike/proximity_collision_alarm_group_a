@@ -11,6 +11,7 @@ class ProximityCollisionAlarm:
     TRIGGER_PIN = 7
     ECHO_PIN = 11
     BUZZER_PIN = 15
+    BUTTON_PIN = 16
     alarm_on = None
 
     def __init__(self):
@@ -20,6 +21,7 @@ class ProximityCollisionAlarm:
         GPIO.setup(self.ECHO_PIN, GPIO.IN)
         GPIO.setup(self.BUZZER_PIN, GPIO.OUT)
         self.alarm_on = False
+        GPIO.setup(self.BUTTON_PIN,GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
 
     def get_distance(self) -> float:
         GPIO.output(self.TRIGGER_PIN, GPIO.LOW)
@@ -72,7 +74,10 @@ class ProximityCollisionAlarm:
             self.set_buzzer(False)
 
     def stop_alarm(self) -> None:
-        pass
+        state = GPIO.input(self.BUTTON_PIN)
+
+        if state:
+            self.set_buzzer(False)
 
     def cleanup(self) -> None:
         GPIO.cleanup(self.TRIGGER_PIN)
