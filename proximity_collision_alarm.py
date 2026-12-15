@@ -84,3 +84,4 @@ class ProximityCollisionAlarm:
         GPIO.cleanup(self.ECHO_PIN)
         GPIO.output(self.BUZZER_PIN, GPIO.LOW)
         GPIO.cleanup(self.BUZZER_PIN)
+        GPIO.cleanup(self.BUTTON_PIN)
