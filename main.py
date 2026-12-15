@@ -15,11 +15,7 @@ def main():
     try:
         while True:
             try:
-                #########################################
-                pass # REMOVE THIS LINE
-                ####### IMPLEMENT YOUR CODE HERE ########
-
-                #########################################
+                print(f"Distance: {alarm.get_distance()}")
             except ProximityCollisionAlarmError as e:
                 print(f"[FAULT] {e}")
             time.sleep(0.3)
