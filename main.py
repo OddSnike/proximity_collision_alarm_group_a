@@ -15,10 +15,7 @@ def main():
     try:
         while True:
             try:
-                time.sleep(2)
-                alarm.set_buzzer(True)
-                time.sleep(2)
-                alarm.set_buzzer(False)
+                alarm.update_alarm()
             except ProximityCollisionAlarmError as e:
                 print(f"[FAULT] {e}")
             time.sleep(0.3)
