@@ -10,12 +10,16 @@ from proximity_collision_alarm_error import ProximityCollisionAlarmError
 class ProximityCollisionAlarm:
     TRIGGER_PIN = 7
     ECHO_PIN = 11
+    BUZZER_PIN = 15
+    alarm_on = None
 
     def __init__(self):
         GPIO.setmode(GPIO.BOARD)
         GPIO.setup(self.TRIGGER_PIN, GPIO.OUT)
         GPIO.output(self.TRIGGER_PIN, GPIO.LOW)
         GPIO.setup(self.ECHO_PIN, GPIO.IN)
+        GPIO.setup(self.BUZZER_PIN, GPIO.OUT)
+        self.alarm_on = False
 
     def get_distance(self) -> float:
         GPIO.output(self.TRIGGER_PIN, GPIO.LOW)
@@ -53,7 +57,11 @@ class ProximityCollisionAlarm:
 
 
     def set_buzzer(self, state: bool) -> None:
-        pass
+        if type(state) is not bool:
+            raise ProximityCollisionAlarmError
+
+        GPIO.output(self.BUZZER_PIN, state)
+        self.alarm_on = state
 
     def update_alarm(self) -> None:
         pass
@@ -64,3 +72,5 @@ class ProximityCollisionAlarm:
     def cleanup(self) -> None:
         GPIO.cleanup(self.TRIGGER_PIN)
         GPIO.cleanup(self.ECHO_PIN)
+        GPIO.output(self.BUZZER_PIN, GPIO.LOW)
+        GPIO.cleanup(self.BUZZER_PIN)
